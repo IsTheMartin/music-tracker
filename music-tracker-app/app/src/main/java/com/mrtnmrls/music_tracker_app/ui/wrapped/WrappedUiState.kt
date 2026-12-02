@@ -13,3 +13,6 @@ sealed interface WrappedUiState {
         val topSongs: List<SongStat>
     ) : WrappedUiState
 }
+
+internal fun SelectedMonth.periodLabel(): String =
+    if (isCurrent()) "this month" else "in ${monthName()}"

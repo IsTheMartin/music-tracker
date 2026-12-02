@@ -106,7 +106,7 @@ private fun WrappedContent(state: WrappedUiState.Success, onClose: () -> Unit) {
                     1 -> RankedPage(
                         eyebrow = "01 - 05",
                         title = "Top Artists",
-                        caption = "Your most-played artist this month",
+                        caption = "Your most-played artist ${state.month.periodLabel()}",
                         rows = state.topArtists.mapIndexed { index, stat ->
                             RankRowData(
                                 rank = index + 1,
@@ -120,7 +120,7 @@ private fun WrappedContent(state: WrappedUiState.Success, onClose: () -> Unit) {
                     2 -> RankedPage(
                         eyebrow = "01 - 05",
                         title = "Top Songs",
-                        caption = "Your most-played tracks this month",
+                        caption = "Your most-played tracks ${state.month.periodLabel()}",
                         rows = state.topSongs.mapIndexed { index, stat ->
                             RankRowData(
                                 rank = index + 1,
@@ -134,7 +134,8 @@ private fun WrappedContent(state: WrappedUiState.Success, onClose: () -> Unit) {
                     )
 
                     else -> OutroPage(
-                        totalPlays = state.totalPlays
+                        totalPlays = state.totalPlays,
+                        month = state.month
                     )
                 }
             }
