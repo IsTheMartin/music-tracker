@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -186,12 +187,14 @@ private fun RankedPageSongsPreview() {
 @Composable
 private fun RankedPageEmptyPreview() {
     MusicTrackerAppTheme {
-        RankedPage(
-            eyebrow = "01 — 05",
-            title = "Top Artists",
-            caption = "Your most-played artists this month",
-            rows = emptyList(),
-            visible = true
-        )
+        Surface {
+            RankedPage(
+                eyebrow = "01 — 05",
+                title = "Top Artists",
+                caption = "Your most-played artists this month",
+                rows = emptyList(),
+                visible = true
+            )
+        }
     }
 }

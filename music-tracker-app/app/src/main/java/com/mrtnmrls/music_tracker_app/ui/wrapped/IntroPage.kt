@@ -39,7 +39,7 @@ fun IntroPage(modifier: Modifier = Modifier, month: SelectedMonth) {
         )
         Spacer(Modifier.height(8.dp))
         Text(
-            text = month.displayName(),
+            text = month.monthName(),
             style = MaterialTheme.typography.displayMedium.copy(
                 fontSize = 56.sp,
                 lineHeight = 56.sp

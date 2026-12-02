@@ -51,7 +51,7 @@ import com.mrtnmrls.music_tracker_app.ui.theme.MusicTrackerAppTheme
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun StatsScreen(
-    onOpenWrapped: () -> Unit,
+    onOpenWrapped: (SelectedMonth) -> Unit,
     viewModel: StatsViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -94,7 +94,8 @@ fun StatsScreen(
                 },
                 actions = {
                     IconButton(
-                        onClick = onOpenWrapped
+                        onClick = { selectedMonth?.let(onOpenWrapped) },
+                        enabled = selectedMonth != null
                     ) {
                         Text(
                             text = "+",

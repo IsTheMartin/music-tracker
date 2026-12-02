@@ -12,10 +12,7 @@ data class SelectedMonth(
     fun previous() = if (month == 1) SelectedMonth(year - 1, 12) else SelectedMonth(year, month - 1)
     fun next() = if (month == 12) SelectedMonth(year + 1, 1) else SelectedMonth(year, month + 1)
 
-    fun displayName(): String {
-        val cal = Calendar.getInstance().apply { set(year, month - 1, 1) }
-        return SimpleDateFormat("MMMM yyyy", Locale.getDefault()).format(cal.time)
-    }
+    fun displayName(): String = format("MMMM yyyy")
 
     fun isCurrent(): Boolean {
         val currentMonth = current()
@@ -45,6 +42,14 @@ data class SelectedMonth(
         Calendar.getInstance().get(Calendar.DAY_OF_MONTH)
     } else {
         daysInMonth()
+    }
+
+    fun monthName(): String = format("LLLL")
+        .replaceFirstChar { it.titlecase(Locale.getDefault()) }
+
+    private fun format(pattern: String): String {
+        val cal = Calendar.getInstance().apply { set(year, month - 1, 1) }
+        return SimpleDateFormat(pattern, Locale.getDefault()).format(cal.time)
     }
 
     companion object {

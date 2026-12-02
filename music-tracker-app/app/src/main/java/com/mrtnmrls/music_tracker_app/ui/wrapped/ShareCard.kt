@@ -42,7 +42,7 @@ internal fun ShareCard(
             color = MaterialTheme.colorScheme.primary
         )
         Text(
-            text = month.displayName(),
+            text = month.monthName(),
             style = MaterialTheme.typography.displaySmall.copy(fontSize = 34.sp, lineHeight = 38.sp),
             modifier = Modifier.padding(top = 4.dp)
         )
@@ -79,7 +79,7 @@ internal fun ShareCard(
                 color = MaterialTheme.colorScheme.primary
             )
             Text(
-                text = "songs played this month",
+                text = "songs played ${month.periodLabel()}",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )

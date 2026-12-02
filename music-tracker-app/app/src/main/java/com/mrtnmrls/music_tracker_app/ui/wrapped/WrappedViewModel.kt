@@ -1,5 +1,6 @@
 package com.mrtnmrls.music_tracker_app.ui.wrapped
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.mrtnmrls.music_tracker_app.domain.model.SelectedMonth
@@ -12,6 +13,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class WrappedViewModel @Inject constructor(
+    savedStateHandle: SavedStateHandle,
     private val getMonthlyStatsUseCase: GetMonthlyStatsUseCase
 ) : ViewModel() {
 
@@ -23,7 +25,10 @@ class WrappedViewModel @Inject constructor(
     val uiState = _uiState.asStateFlow()
 
     init {
-        val month = SelectedMonth.current()
+        val month = SelectedMonth(
+            year = checkNotNull(savedStateHandle["year"]),
+            month = checkNotNull(savedStateHandle["month"])
+        )
         viewModelScope.launch {
             getMonthlyStatsUseCase(month = month, limit = TOP_LIMIT)
                 .collect { stats ->
